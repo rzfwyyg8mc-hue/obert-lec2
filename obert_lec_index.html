@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>OBERT&LEC – Artisan de votre énergie connectée</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root{
+      --green:#0f2f2a;
+      --green-dark:#081c18;
+      --gold:#c9a44c;
+      --beige:#f2efec;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Helvetica Neue", Arial, sans-serif;
+      background:var(--beige);
+      color:var(--green);
+    }
+
+    header{
+      text-align:center;
+      padding:60px 20px 40px;
+    }
+
+    header img{
+      max-width:360px;
+      width:100%;
+      height:auto;
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:60px 20px;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-left:6px solid var(--gold);
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+
+    .card h2{
+      font-family:Georgia, serif;
+      letter-spacing:2px;
+      margin-top:0;
+    }
+
+    .card ul{
+      list-style:none;
+      padding:0;
+    }
+
+    .card li{
+      padding:6px 0;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:20px;
+      padding:14px 26px;
+      border:2px solid var(--gold);
+      color:var(--green);
+      text-decoration:none;
+      font-weight:bold;
+      transition:.3s;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:var(--gold);
+      color:var(--green-dark);
+    }
+
+    #devis{
+      background:var(--green);
+      color:white;
+    }
+
+    #devis h2{
+      text-align:center;
+      color:var(--gold);
+      font-family:Georgia, serif;
+      letter-spacing:3px;
+    }
+
+    form{
+      max-width:520px;
+      margin:40px auto 0;
+      display:grid;
+      gap:15px;
+    }
+
+    input, textarea, select{
+      padding:14px;
+      border:none;
+      font-size:15px;
+    }
+
+    button{
+      padding:16px;
+      background:var(--gold);
+      color:var(--green);
+      font-weight:bold;
+      letter-spacing:2px;
+      border:none;
+      cursor:pointer;
+    }
+
+    footer{
+      background:var(--green-dark);
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+      font-size:14px;
+    }
+
+    footer a{
+      color:var(--gold);
+      text-decoration:none;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="OBERT&LEC – Artisan de votre énergie connectée">
+</header>
+
+<section>
+  <div class="services">
+
+    <div class="card">
+      <h2>DÉPANNAGE ÉLECTRIQUE</h2>
+      <ul>
+        <li>Panne électrique</li>
+        <li>Recherche de panne</li>
+        <li>Remplacement tableau électrique</li>
+        <li>Remplacement disjoncteur</li>
+        <li>Remise aux normes</li>
+      </ul>
+      <a class="btn" onclick="selectService('Dépannage électrique')">DEMANDER UN DEVIS</a>
+    </div>
+
+    <div class="card">
+      <h2>INSTALLATION & RÉNOVATION</h2>
+      <ul>
+        <li>Installation tableau électrique</li>
+        <li>Mise aux normes électriques</li>
+        <li>Éclairage intérieur / extérieur</li>
+        <li>Chauffage électrique</li>
+        <li>Domotique</li>
+      </ul>
+      <a class="btn" onclick="selectService('Installation & rénovation')">DEMANDER UN DEVIS</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="devis">
+  <h2>DEMANDE DE DEVIS</h2>
+
+  <form action="#" method="POST">
+    <input type="text" id="service" name="service" placeholder="Service concerné" readonly>
+    <input type="text" name="nom" placeholder="Nom / Prénom" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="telephone" placeholder="Téléphone" required>
+    <input type="text" name="adresse" placeholder="Adresse d’intervention" required>
+
+    <select name="delai" required>
+      <option value="">Délai souhaité</option>
+      <option>Urgent (24h)</option>
+      <option>48 – 72h</option>
+      <option>À planifier</option>
+    </select>
+
+    <textarea name="message" rows="5" placeholder="Décrivez précisément votre besoin" required></textarea>
+    <button type="submit">ENVOYER LA DEMANDE</button>
+  </form>
+</section>
+
+<footer>
+  Nicolas Obert – Électricien à Rueil-Malmaison<br>
+  <a href="tel:+33782412578">07 82 41 25 78</a> · obert.nicolas@icloud.com<br>
+  Devis gratuit
+</footer>
+
+<script>
+function selectService(service){
+  document.getElementById("service").value = service;
+  document.getElementById("devis").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
