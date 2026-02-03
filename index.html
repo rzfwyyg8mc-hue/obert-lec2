@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>OBERT&LEC – Les environnements connectés</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f2f2a;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 50px 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .service-btn {
+      border: 1px solid gold;
+      color: gold;
+      padding: 18px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .service-btn:hover {
+      background: gold;
+      color: #0f2f2a;
+    }
+
+    .call {
+      display: inline-block;
+      margin-top: 30px;
+      color: gold;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea, select, button {
+      padding: 12px;
+      border-radius: 5px;
+      border: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: gold;
+      color: #0f2f2a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 30px 20px;
+      background: #081c18;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>OBERT&LEC</h1>
+  <div class="subtitle">Électricité • Dépannage • Domotique</div>
+
+  <div class="services">
+    <a class="service-btn" onclick="selectService('Dépannage électrique')">Dépannage</a>
+    <a class="service-btn" onclick="selectService('Installation & rénovation')">Installation & rénovation</a>
+    <a class="service-btn" onclick="selectService('Remise aux normes')">Remise aux normes</a>
+    <a class="service-btn" onclick="selectService('Domotique')">Domotique</a>
+  </div>
+
+  <a class="call" href="tel:+33782412578">📞 Appeler</a>
+</header>
+
+<section id="devis">
+  <h2>Demande de devis</h2>
+  <p>Expliquez votre besoin, je vous recontacte rapidement.</p>
+
+  <form action="#" method="POST">
+    <input type="text" name="service" id="service" placeholder="Service concerné" readonly>
+    <input type="text" name="nom" placeholder="Nom / Prénom" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="telephone" placeholder="Téléphone" required>
+    <input type="text" name="adresse" placeholder="Adresse d’intervention" required>
+
+    <select name="delai" required>
+      <option value="">Délai souhaité</option>
+      <option>Urgent (24h)</option>
+      <option>48 – 72h</option>
+      <option>À planifier</option>
+    </select>
+
+    <textarea name="message" rows="5" placeholder="Décrivez précisément votre besoin" required></textarea>
+    <button type="submit">Envoyer la demande</button>
+  </form>
+</section>
+
+<footer>
+  Nicolas Obert – Rueil-Malmaison<br>
+  Devis gratuit
+</footer>
+
+<script>
+  function selectService(service) {
+    document.getElementById("service").value = service;
+    document.getElementById("devis").scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
